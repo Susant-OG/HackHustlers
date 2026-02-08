@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Budget | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-wallet"></i></div>
+            <span>Smart Budget</span>
+        </div>
+        <div class="user-profile">
+            <span class="text-grey">Welcome, <span class="user-name">Susant Agarwal</span></span>
+            <a href="index.html" class="btn-outline" style="text-decoration: none;">
+    <i class="fas fa-sign-out-alt"></i> Logout
+</a>
+        </div>
+    </nav>
+
+    <div class="tabs-container">
+        <div class="tabs-wrapper">
+            <button class="tab-btn active" onclick="switchTab('dashboard', this)">Dashboard</button>
+            <button class="tab-btn" onclick="switchTab('expenses', this)">Expenses</button>
+            <button class="tab-btn" onclick="switchTab('budget', this)">Budget</button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div id="dashboard" class="view-section">
+            <div class="stats-grid">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <span class="text-grey">Total Spent</span>
+                        <i class="fas fa-wallet text-grey"></i>
+                    </div>
+                    <div class="stat-value">₹10,000.00</div>
+                    <div class="stat-sub">All time expenses</div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-header">
+                        <span class="text-grey">This Month</span>
+                        <i class="fas fa-calendar-alt text-grey"></i>
+                    </div>
+                    <div class="stat-value text-green">₹1,500.00</div>
+                    <div class="stat-sub">Current month spending</div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-header">
+                        <span class="text-grey">Budget Status</span>
+                        <i class="fas fa-bullseye text-grey"></i>
+                    </div>
+                    <div class="stat-value" style="color:#60a5fa;">₹8,500.00</div>
+                    <div class="stat-sub">Remaining this month</div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-header">
+                        <span class="text-grey">Transactions</span>
+                        <i class="fas fa-receipt text-grey"></i>
+                    </div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-sub">Total expenses recorded</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="glass-card">
+                    <div class="card-title-group">
+                        <h3><i class="fas fa-chart-pie text-green"></i> Category Breakdown</h3>
+                        <p class="text-grey">Spending by category</p>
+                    </div>
+                    
+                    <div class="chart-content">
+                        <div class="progress-label">
+                            <span>Shopping</span>
+                            <span>₹1,000.00</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="progress-sub">100.0% of total</div>
+                    </div>
+
+                    <div class="chart-content">
+                        <div class="progress-label">
+                            <span>Travel</span>
+                            <span>₹100.00</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="progress-sub">100.0% of total</div>
+                    </div>
+
+                    <div class="chart-content">
+                        <div class="progress-label">
+                            <span>Food</span>
+                            <span>₹400.00</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="progress-sub">100.0% of total</div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-title-group">
+                        <h3><i class="fas fa-chart-line text-green"></i> Spending Trend</h3>
+                        <p class="text-grey">Daily spending this month</p>
+                    </div>
+                    
+                    <div class="trend-row">
+                        <span class="text-grey">8 Feb</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 80%;"></div>
+                        </div>
+                        <span class="bold-text">₹1,500.00</span>
+                    </div>
+
+                    <div class="trend-row">
+                        <span class="text-grey">7 Feb</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <span class="bold-text">₹0.00</span>
+                    </div>
+
+                    <div class="trend-row">
+                        <span class="text-grey">6 Feb</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 10%;"></div>
+                        </div>
+                        <span class="bold-text">₹100.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="expenses" class="view-section hidden">
+            <div class="split-layout">
+                <div class="glass-card">
+                    <h3 class="form-title"><i class="fas fa-plus-circle text-green"></i> Add Expense</h3>
+                    <p class="text-grey mb-20">Record a new expense in your budget</p>
+                    
+                    <form id="expenseForm">
+                        <div class="form-group">
+                            <label>Amount (₹)</label>
+                            <input type="number" id="amountInput" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="categoryInput">
+                                <option value="Shopping">Shopping</option>
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Healthcare">Healthcare</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="descInput" placeholder="What did you spend on?" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Expense</button>
+                    </form>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header">
+                        <div>
+                            <h3><i class="fas fa-history text-green"></i> Expense History</h3>
+                            <p class="text-grey">View and manage your expenses</p>
+                        </div>
+                        <select class="small-select">
+                            <option>All Months</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenseList">
+                                <tr>
+                                    <td>08 Feb 2026</td>
+                                    <td>Clothes</td>
+                                    <td><span class="badge">Shopping</span></td>
+                                    <td class="bold-text">₹1,000.00</td>
+                                    <td><i class="fas fa-trash delete-icon" onclick="deleteRow(this)"></i></td>
+                                </tr>
+                                <tr>
+                                    <td>08 Feb 2026</td>
+                                    <td>Ticket</td>
+                                    <td><span class="badge">Travel</span></td>
+                                    <td class="bold-text">₹100.00</td>
+                                    <td><i class="fas fa-trash delete-icon" onclick="deleteRow(this)"></i></td>
+                                </tr>
+
+                                <tr>
+                                    <td>08 Feb 2026</td>
+                                    <td>Biryani</td>
+                                    <td><span class="badge">Food</span></td>
+                                    <td class="bold-text">₹400.00</td>
+                                    <td><i class="fas fa-trash delete-icon" onclick="deleteRow(this)"></i></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="budget" class="view-section hidden">
+            <div class="split-layout">
+                <div class="glass-card">
+                    <h3 class="form-title"><i class="fas fa-cog text-green"></i> Set Budget Limit</h3>
+                    <p class="text-grey mb-20">Define your monthly spending limit</p>
+                    
+                    <form id="budgetForm">
+                        <div class="form-group">
+                            <label>Monthly Budget (₹)</label>
+                            <input type="number" id="budgetInput" value="10000">
+                        </div>
+                        <p class="text-grey text-sm mb-20">Current limit: <span id="currentLimitDisplay">₹10,000.00</span></p>
+                        <button type="submit" class="btn-primary">Set Budget</button>
+                    </form>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Budget Status</h3>
+                    <p class="text-grey mb-30">Your spending vs budget this month</p>
+
+                    <div class="budget-row">
+                        <span class="text-grey">Spent</span>
+                        <span class="bold-text">₹1,500.00</span>
+                    </div>
+                    
+                    <div class="progress-track big-track">
+                        <div class="progress-fill" style="width: 10%;"></div>
+                    </div>
+
+                    <div class="budget-row mt-10">
+                        <span class="text-grey">Budget</span>
+                        <span class="bold-text" id="totalBudgetDisplay">₹10,000.00</span>
+                    </div>
+
+                    <div class="remaining-box">
+                        <div class="flex-center">
+                            <i class="fas fa-check-circle text-green"></i>
+                            <span class="text-grey">Remaining</span>
+                        </div>
+                        <span class="remaining-amount">₹8,500.00</span>
+                    </div>
+
+                    <div class="center-text mt-20">
+                        <span class="badge dark-badge">10.0% of budget used</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="scripting.js"></script>
+</body>
+</html>

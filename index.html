@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBudget | Master Your Finances</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-circle"></div>
+            Smart<span>Budget</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">Pricing</a>
+            <a href="#">Reviews</a>
+        </div>
+        <a href="main.html">
+    <button class="btn-primary">Get Started</button>
+</a>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <span class="hero-tag">Financial Freedom 🚀</span>
+            <h1>Smart Budgeting<br> for <span>Smarter Living</span></h1>
+            <p class="hero-text">
+                Stop wondering where your money went. Start telling it where to go. 
+                Track expenses, automate savings, and visualize your future with our AI-driven tools tailored for students and pros.
+            </p>
+            <div class="hero-buttons">
+    <a href="main.html">
+        <button class="btn-green">Start Saving</button>
+    </a>
+</div>
+        </div>
+        
+        <div class="hero-image">
+            <div class="hero-img-placeholder"></div>
+            <div class="float-card fc-1">
+                <div class="icon-circle savings-icon">💰</div>
+                <div>
+                    <div class="fc-label">Monthly Savings</div>
+                    <div>₹1,250.00</div>
+                </div>
+            </div>
+            <div class="float-card fc-2">
+                <div class="icon-circle budget-icon">📈</div>
+                <div>
+                    <div class="fc-label">Budget Status</div>
+                    <div class="fc-value-green">On Track</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">50k+</div>
+            <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">₹2M+</div>
+            <div class="stat-label">Money Saved</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">4.9/5</div>
+            <div class="stat-label">App Rating</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Secure Data</div>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">Monthly Breakdown</span>
+                <span class="chart-btn" id="updateChartBtn">Update View</span>
+            </div>
+            <canvas id="budgetChart"></canvas>
+            
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-label">Savings</div>
+                    <div class="legend-value-green">35%</div>
+                </div>
+                <div class="legend-divider"></div>
+                <div class="legend-item">
+                    <div class="legend-label">Expenses</div>
+                    <div class="legend-value-white">65%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-text">
+            <h2>Turning Insights Into <span class="text-green">Wealth.</span></h2>
+            <p class="feature-desc">
+                Visualizing your spending habits is the first step to financial freedom. Our interactive dashboard breaks down every dollar.
+            </p>
+            <ul class="feature-list">
+                <li><div class="check-icon">✓</div> Automated Expense Tracking</li>
+                <li><div class="check-icon">✓</div> Visual Pie Charts & Graphs</li>
+                <li><div class="check-icon">✓</div> Gamified Savings Goals</li>
+                <li><div class="check-icon">✓</div> Family & Group Budgets</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="section-header">
+            <h2>Our <span class="tag-green">Tools</span></h2>
+            <p class="section-subtitle">Everything you need to manage your wallet.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="service-card">
+                <span class="card-num">01</span>
+                <h3 class="card-title">Smart Analytics</h3>
+                <p class="card-desc">Deep dive into your spending habits with AI insights.</p>
+                <div class="arrow-icon">→</div>
+            </div>
+            <div class="service-card">
+                <span class="card-num">02</span>
+                <h3 class="card-title">Goal Setting</h3>
+                <p class="card-desc">Set savings targets for vacations, homes, or cars.</p>
+                <div class="arrow-icon">→</div>
+            </div>
+            <div class="service-card">
+                <span class="card-num">03</span>
+                <h3 class="card-title">Bill Automation</h3>
+                <p class="card-desc">Never miss a due date again with auto-pay tracking.</p>
+                <div class="arrow-icon">→</div>
+            </div>
+            <div class="service-card">
+                <span class="card-num">04</span>
+                <h3 class="card-title">Family Sync</h3>
+                <p class="card-desc">Manage household finances in one shared dashboard.</p>
+                <div class="arrow-icon">→</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-cta">
+            <h2>Ready to grow your savings?</h2>
+            <button class="btn-green">Get Started Now</button>
+        </div>
+        <div class="copyright">
+            &copy; 2024 SmartBudget Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
